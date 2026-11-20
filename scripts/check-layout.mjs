@@ -25,11 +25,18 @@ for (const s of slugs) {
 }
 for (const m of html.matchAll(/class="card-(headline|metric)"[^>]*>([^<]*)</g))
   assert.ok(m[2].trim().length > 0, `빈 카드 ${m[1]}`);
-const body = html.slice(html.indexOf('id="about"'));
-for (const m of html.matchAll(/class="card-metric"[^>]*>([^<]*)</g)) {
-  const num = m[1].match(/\d+/)?.[0];
-  if (num) assert.ok(body.includes(num), `metric 숫자가 본문에 존재: ${m[1]}`);
+// 카드의 숫자+단위(예: 102개, 9일, 89%)가 그 카드가 가리키는 프로젝트 본문에 있어야 한다
+let metricsChecked = 0;
+for (const m of html.matchAll(/<a class="card" href="#([^"]+)"[\s\S]*?class="card-metric"[^>]*>([^<]*)</g)) {
+  const [, slug, metric] = m;
+  metricsChecked++;
+  const start = html.indexOf(`<article id="${slug}"`);
+  assert.ok(start >= 0, `카드 대상 article #${slug}`);
+  const article = html.slice(start, html.indexOf('</article>', start));
+  for (const token of metric.match(/\d+(?:개|일|%)/g) ?? [])
+    assert.ok(article.includes(token), `#${slug} 본문에 카드 수치 "${token}" 없음`);
 }
+assert.equal(metricsChecked, 6, '카드 수치 검사 대상 6장');
 assert.ok(html.indexOf('class="cards"') < html.indexOf('id="about"'), '카드가 소개보다 위');
 
 // 본문 접기
