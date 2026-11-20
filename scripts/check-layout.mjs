@@ -16,4 +16,20 @@ const desc = html.match(/<meta name="description" content="([^"]*)"/)[1];
 assert.ok(desc.includes('백엔드') && desc.includes('Java·Spring Boot'), 'meta description 키워드');
 assert.ok(html.indexOf('class="highlights"') < html.indexOf('id="about"'), '요약이 소개보다 위');
 
+// 프로젝트 카드
+const slugs = ['hev', 'underbody', 'legacy', 'resumate', 'raillo', 'cafe'];
+assert.equal(count(/class="card"/g), 6, '카드 6장');
+for (const s of slugs) {
+  assert.ok(html.includes(`href="#${s}"`), `카드 링크 #${s}`);
+  assert.ok(html.includes(`id="${s}"`), `앵커 대상 #${s}`);
+}
+for (const m of html.matchAll(/class="card-(headline|metric)"[^>]*>([^<]*)</g))
+  assert.ok(m[2].trim().length > 0, `빈 카드 ${m[1]}`);
+const body = html.slice(html.indexOf('id="about"'));
+for (const m of html.matchAll(/class="card-metric"[^>]*>([^<]*)</g)) {
+  const num = m[1].match(/\d+/)?.[0];
+  if (num) assert.ok(body.includes(num), `metric 숫자가 본문에 존재: ${m[1]}`);
+}
+assert.ok(html.indexOf('class="cards"') < html.indexOf('id="about"'), '카드가 소개보다 위');
+
 console.log('check-layout: OK');

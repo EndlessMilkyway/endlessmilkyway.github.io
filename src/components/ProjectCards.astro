@@ -1,0 +1,23 @@
+---
+// 히어로 아래의 프로젝트 카드. 문구는 각 .mdx frontmatter의 card 필드에서 온다.
+interface CardProject {
+  slug: string;
+  frontmatter: { title: string; card: { headline: string; metric: string } };
+}
+interface Props {
+  groups: { label: string; projects: CardProject[] }[];
+}
+const { groups } = Astro.props;
+---
+<nav class="cards" aria-label="프로젝트 바로가기">
+  {groups.map(({ label, projects }) =>
+    projects.map(({ slug, frontmatter: f }) => (
+      <a class="card" href={`#${slug}`}>
+        <span class="card-tag">{label}</span>
+        <span class="card-title">{f.title}</span>
+        <span class="card-headline">{f.card.headline}</span>
+        <span class="card-metric">{f.card.metric}</span>
+      </a>
+    ))
+  )}
+</nav>
