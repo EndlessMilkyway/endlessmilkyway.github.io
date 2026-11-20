@@ -30,7 +30,7 @@
 2. **카드 숫자와 본문 불일치**: 카드의 `metric` 문자열 속 숫자가 본문에 실제로 있어야 한다(Task 2 검사 스크립트 `metric 숫자가 본문에 존재`).
 3. **좁은 화면에서 긴 카드 문구**: 375px 폭에서 카드가 1열이고 가로 스크롤이 없어야 한다(Task 4 브라우저 확인, `document.documentElement.scrollWidth <= innerWidth`).
 4. **다크 모드 대비**: 카드 배경·테두리·태그가 다크 모드에서 보여야 한다(Task 4 브라우저 확인, `colorScheme: dark`).
-5. **frontmatter 누락**: 어느 `.mdx`에 `card`가 빠지면 빌드는 되지만 카드가 비어 보인다. 검사 스크립트가 카드 6장 모두 headline·metric이 비어 있지 않은지 확인(Task 2).
+5. **frontmatter 누락**: 어느 `.mdx`에 `card`가 빠지면 렌더링 중 TypeError로 빌드가 깨진다. `index.astro`의 `load()`가 파일 경로를 담은 오류로 먼저 멈추게 한다(최종 검토 후 수정). 검사 스크립트는 카드 6장 모두 headline·metric이 비어 있지 않은지 확인(Task 2).
 
 ---
 

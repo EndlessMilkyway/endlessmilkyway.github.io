@@ -22,11 +22,18 @@ type Project = {
 
 function load(mods: Record<string, any>): Project[] {
   return Object.entries(mods)
-    .map(([path, mod]) => ({
-      slug: path.split('/').pop()!.replace(/\.mdx$/, ''),
-      frontmatter: mod.frontmatter,
-      Content: mod.Content,
-    }))
+    .map(([path, mod]) => {
+      // 카드 문구가 빠지면 어느 파일인지 알 수 있게 빌드를 멈춘다
+      const card = mod.frontmatter.card;
+      if (!card?.headline || !card?.metric) {
+        throw new Error(`${path}: frontmatter에 card: { headline, metric }가 필요합니다`);
+      }
+      return {
+        slug: path.split('/').pop()!.replace(/\.mdx$/, ''),
+        frontmatter: mod.frontmatter,
+        Content: mod.Content,
+      };
+    })
     .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 }
 
