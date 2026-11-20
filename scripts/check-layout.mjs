@@ -32,4 +32,10 @@ for (const m of html.matchAll(/class="card-metric"[^>]*>([^<]*)</g)) {
 }
 assert.ok(html.indexOf('class="cards"') < html.indexOf('id="about"'), '카드가 소개보다 위');
 
+// 본문 접기
+assert.equal(count(/class="case case-collapsed"/g), 4, '접힌 사례 4개 (HEV②, 언더바디②, 레거시②, Resumate②)');
+assert.equal(count(/<section class="case"/g), 6, '펼친 대표 사례 6개');
+assert.equal(count(/class="more-title">[^<]*프로젝트 결과물/g), 6, '결과물 6곳 모두 More 안');
+assert.ok(html.includes('납품 후 변경 요청 대응'), '언더바디 변경 대응은 펼쳐 둠');
+
 console.log('check-layout: OK');
