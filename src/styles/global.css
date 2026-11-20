@@ -288,7 +288,8 @@ img {
   font-size: 15px;
 }
 
-.highlights-stats li + li::before {
+/* 줄바꿈 시 구분점이 다음 줄 맨 앞에 오지 않도록 항목 뒤에 붙인다 */
+.highlights-stats li:not(:last-child)::after {
   content: '·';
   margin: 0 10px;
   color: var(--fg-subtle);
