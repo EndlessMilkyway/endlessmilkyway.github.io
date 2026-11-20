@@ -255,6 +255,45 @@ img {
   margin-right: 8px;
 }
 
+/* 핵심 요약 */
+.highlights {
+  margin: 32px 0 0;
+  padding: 20px 24px;
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+}
+
+.highlights-axes {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.highlights-sep {
+  color: var(--fg-subtle);
+  font-weight: 400;
+}
+
+.highlights-stats {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  color: var(--fg-muted);
+  font-size: 15px;
+}
+
+.highlights-stats li + li::before {
+  content: '·';
+  margin: 0 10px;
+  color: var(--fg-subtle);
+}
+
 /* 섹션 */
 .section {
   padding: 56px 0 8px;

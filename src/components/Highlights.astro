@@ -1,0 +1,13 @@
+---
+// 히어로 바로 아래의 핵심 요약. 숫자는 본문 프로젝트 내용과 맞춰야 한다.
+const axes = ['Java·Spring Boot 백엔드', 'C#·.NET 현장 애플리케이션'];
+const stats = ['단독 납품 4건', '자동화 테스트 약 390개', '24시간 무인 운영', 'KDT 최우수상'];
+---
+<section class="highlights" aria-label="핵심 요약">
+  <p class="highlights-axes">
+    {axes.map((a, i) => (<>{i > 0 && <span class="highlights-sep" aria-hidden="true">/</span>}<span>{a}</span></>))}
+  </p>
+  <ul class="highlights-stats">
+    {stats.map((s) => <li>{s}</li>)}
+  </ul>
+</section>

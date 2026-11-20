@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import TocLinks from '../components/TocLinks.astro';
+import Highlights from '../components/Highlights.astro';
 
 type Project = {
   slug: string;
@@ -58,8 +59,8 @@ const email = 'endless_milkyway@naver.com';
 const github = 'https://github.com/EndlessMilkyway';
 ---
 <Base
-  title="김영렬 · Backend Developer 포트폴리오"
-  description="기아 광주공장 생산 라인 시스템 4건과 Spring Boot 팀 프로젝트 3건을 정리한 김영렬의 백엔드 개발자 포트폴리오입니다."
+  title="김영렬 · Software Engineer 포트폴리오"
+  description="고객과 소통하며 규칙을 정의하는 소프트웨어 엔지니어 김영렬의 포트폴리오. Java·Spring Boot 백엔드 팀 프로젝트 3건과 C#·.NET 제조 현장 시스템 4건(기아 광주공장)을 정리했습니다."
 >
   <header class="topbar">
     <div class="topbar-inner">
@@ -87,14 +88,16 @@ const github = 'https://github.com/EndlessMilkyway';
 
     <main class="main">
       <section class="hero">
-        <p class="hero-role">Backend Developer</p>
+        <p class="hero-role">Software Engineer</p>
         <h1 class="hero-name">김영렬</h1>
-        <p class="hero-tagline">제조 현장의 데이터를 끊김 없이 받아, 라인이 믿을 수 있는 시스템으로 만듭니다.</p>
+        <p class="hero-tagline">고객과 소통하며 규칙을 정의하고, 견고하고 오래 운영되는 제품을 만듭니다.</p>
         <ul class="hero-links">
           <li><span>Email</span><a href={`mailto:${email}`}>{email}</a></li>
           <li><span>GitHub</span><a href={github} target="_blank" rel="noopener">github.com/EndlessMilkyway</a></li>
         </ul>
       </section>
+
+      <Highlights />
 
       <section id="about" class="section">
         <h2 class="section-title">소개</h2>
