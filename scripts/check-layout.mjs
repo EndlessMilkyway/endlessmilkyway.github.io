@@ -10,7 +10,7 @@ const count = (re) => (html.match(re) || []).length;
 assert.ok(html.includes('Software Engineer'), '라벨이 Software Engineer');
 assert.ok(!html.includes('Backend Developer'), 'Backend Developer가 남아 있지 않음');
 assert.ok(html.includes('고객과 소통하며 규칙을 정의하고, 견고하고 오래 운영되는 제품을 만듭니다.'), '소개 문장');
-for (const s of ['Java·Spring Boot 백엔드', 'C#·.NET 현장 애플리케이션', '단독 납품 4건', '자동화 테스트 약 390개', '24시간 무인 운영', 'KDT 최우수상'])
+for (const s of ['Java·Spring Boot 백엔드', 'C#·.NET 현장 애플리케이션', '단독 납품 4건', '자동화 테스트 약 450개', '24시간 무인 운영', 'KDT 최우수상'])
   assert.ok(html.includes(s), `요약: ${s}`);
 const desc = html.match(/<meta name="description" content="([^"]*)"/)[1];
 assert.ok(desc.includes('백엔드') && desc.includes('Java·Spring Boot'), 'meta description 키워드');
@@ -43,6 +43,9 @@ assert.ok(html.indexOf('class="cards"') < html.indexOf('id="about"'), '카드가
 assert.equal(count(/class="case case-collapsed"/g), 4, '접힌 사례 4개 (HEV②, 언더바디②, 레거시②, Resumate②)');
 assert.equal(count(/<section class="case"/g), 6, '펼친 대표 사례 6개');
 assert.equal(count(/class="more-title">[^<]*프로젝트 결과물/g), 6, '결과물 6곳 모두 More 안');
-assert.ok(html.includes('납품 후 변경 요청 대응'), '언더바디 변경 대응은 펼쳐 둠');
+// 납품 후 이력은 접힌 구역(<details>) 밖에 있어야 한다
+const unfolded = html.replace(/<details[\s\S]*?<\/details>/g, '');
+for (const s of ['납품 후 확장', '납품 후 변경 요청 대응', '납품 후 개선'])
+  assert.ok(unfolded.includes(s), `펼쳐 둠: ${s}`);
 
 console.log('check-layout: OK');

@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro build && node scripts/check-layout.mjs"
+    "check": "astro build && node scripts/check-layout.mjs",
+    "pdf": "astro build && node scripts/make-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.3",
